@@ -1,0 +1,9 @@
+### Create Order
+POST http://localhost:8081/api/orders
+Content-Type: application/json
+
+{
+    "customerId": "123e4567-e89b-12d3-a456-426614174000",
+    "totalAmount": 150.00,
+    "status": "PENDING"
+}
