@@ -34,16 +34,9 @@ public class OrderController {
     @PostMapping
     public ResponseEntity<OrderResponse> createOrder(
             @Valid @RequestBody OrderRequest request) {
-        Order order = Order.builder()
-                .orderNumber(request.getOrderNumber())
-                .customerId(request.getCustomerId())
-                .totalAmount(request.getTotalAmount())
-                .status(request.getStatus())
-                .build();
-
-                Order saveOrder = orderService.createOrder(order);
-                return ResponseEntity.status(HttpStatus.CREATED)
-                        .body(toResponse(saveOrder));
+        Order savedOrder = orderService.createOrder(request);
+    return ResponseEntity.status(HttpStatus.CREATED)
+            .body(toResponse(savedOrder));
     }
     
     @GetMapping

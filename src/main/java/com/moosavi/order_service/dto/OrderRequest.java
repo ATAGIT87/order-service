@@ -12,6 +12,8 @@ import lombok.Setter;
 public class OrderRequest {
 
     private UUID customerId;
+    
+    private UUID productId;
 
     private BigDecimal totalAmount;
 

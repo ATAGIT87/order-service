@@ -2,19 +2,40 @@ package com.moosavi.order_service.service;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
+
+import com.moosavi.order_service.client.ProductClient;
+import com.moosavi.order_service.dto.OrderRequest;
+import com.moosavi.order_service.dto.ProductResponse;
 import com.moosavi.order_service.entity.Order;
+import com.moosavi.order_service.entity.OrderStatus;
 import com.moosavi.order_service.repository.OrderRepository;
 
 @Service
 public class OrderService {
 
 private final OrderRepository orderRepository;
-    public OrderService (OrderRepository orderRepository){
+private final ProductClient productClient;
+
+    public OrderService (OrderRepository orderRepository, ProductClient productClient){
     this.orderRepository = orderRepository;
+    this.productClient = productClient;
     }
 
-    public Order createOrder(Order order){
-    order.setOrderNumber(UUID.randomUUID().toString());
+    public Order createOrder(OrderRequest orderRequest){
+
+    ProductResponse product = this.getProductById(orderRequest.getProductId());
+
+    if(product == null || product.getStockQuantity() < 1){
+        throw new IllegalArgumentException("Product is not available");
+    }
+
+    Order order = Order.builder()
+            .customerId(orderRequest.getCustomerId())
+            .productId(orderRequest.getProductId())
+            .totalAmount(product.getPrice())
+            .status(OrderStatus.PENDING)
+            .orderNumber(UUID.randomUUID().toString())
+            .build();
     return orderRepository.save(order);
     }
 
@@ -44,5 +65,9 @@ private final OrderRepository orderRepository;
             return order;
         }
         return null;
+    }
+
+    public ProductResponse getProductById(UUID productId) {
+        return productClient.getProductById(productId);
     }
 }
