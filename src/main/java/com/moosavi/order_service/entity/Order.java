@@ -38,6 +38,8 @@ public class Order {
 
     private UUID customerId;
 
+    private UUID productId;
+
     private BigDecimal totalAmount;
 
     @Enumerated(EnumType.STRING)
