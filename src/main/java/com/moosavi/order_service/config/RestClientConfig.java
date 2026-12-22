@@ -10,7 +10,7 @@ public class RestClientConfig {
     @Bean
     public RestClient restClient(RestClient.Builder builder) {
         return builder
-                .baseUrl("http://localhost:8080") //Product Service Url
+                .baseUrl("http://product-container:8080") //Product Service Url
                 .build();
     }
 }
